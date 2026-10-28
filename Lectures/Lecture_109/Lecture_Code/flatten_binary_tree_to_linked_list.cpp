@@ -1,5 +1,6 @@
 // User function Template for C++
 
+// PREORDER
 class Solution
 {
 public:

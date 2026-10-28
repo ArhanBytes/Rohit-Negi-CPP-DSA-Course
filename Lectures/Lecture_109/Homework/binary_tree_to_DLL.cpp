@@ -1,23 +1,4 @@
-/* Structure for tree and linked list
-class Node {
-  public:
-    int data;
-    Node* left;
-    Node* right;
-
-    Node()
-        : data(0)
-        , left(NULL)
-        , right(NULL) {}
-
-    Node(int x)
-        : data(x)
-        , left(NULL)
-        , right(NULL) {}
-};
- */
-
-// This function should return head to the DLL
+// INORDER
 class Solution
 {
 public:
@@ -29,45 +10,58 @@ public:
 
         while (curr)
         {
-            // left part exist nhi krta
-            if (curr->left == NULL)
+            if (curr->left == NULL) // left exist nhi krta
             {
-                if (prev == NULL)
+                Node *next = curr->right;
+
+                if (head == NULL)
                     head = curr;
                 else
                 {
                     prev->right = curr;
                     curr->left = prev;
                 }
-                prev = curr;
 
-                curr = curr->right;
+                prev = curr;
+                curr = next;
             }
-            else // left part exist krta hai
+            else // left exist krta hai
             {
-                // left part explore kiya hai yeah nhi
                 Node *temp = curr->left;
+
                 while (temp->right != NULL && temp->right != curr)
                     temp = temp->right;
 
-                // haven't explored yet
-                if (temp->right == NULL)
+                if (temp->right == NULL) // not visited
                 {
+                    // Create temporary thread
                     temp->right = curr;
                     curr = curr->left;
                 }
-                else // already explored
+                else // already visited
                 {
+                    // Remove temporary thread
                     temp->right = NULL;
 
-                    prev->right = curr;
-                    curr->left = prev;
+                    Node *next = curr->right;
+
+                    if (head == NULL)
+                        head = curr;
+                    else
+                    {
+                        prev->right = curr;
+                        curr->left = prev;
+                    }
 
                     prev = curr;
-                    curr = curr->right;
+                    curr = next;
                 }
             }
         }
+
+        // Last node has no next node
+        if (prev != NULL)
+            prev->right = NULL;
 
         return head;
     }
